@@ -53,7 +53,7 @@ const applications = [
   },
   {
     title: "Soluciones a Medida",
-    href: "/soluciones",
+    href: "/contacto", // Llevamos a contacto para soluciones a medida
     description: "Desarrollo de análisis NIR personalizados para su industria."
   }
 ];
@@ -63,8 +63,9 @@ function App() {
   return (
     <div id="top" className="flex flex-col min-h-screen">
 
-      <header className="w-full flex items-center bg-cyan-700 py-2 px-4">
-        <LogoNIR className="h-16 w-auto" />
+      {/* ✅ CORRECCIÓN 1: Agregamos 'relative z-50' al header */}
+      <header className="relative z-50 w-full flex items-center bg-cyan-700 py-2 px-4">
+        <LogoNIR /> {/* Quitamos las clases de aquí para que el componente las controle */}
         <div className="flex-grow flex justify-start ml-8">
           <NavigationMenu>
             <NavigationMenuList className="space-x-4">
@@ -79,15 +80,16 @@ function App() {
               
               <NavigationMenuItem>
                 <NavigationMenuLink asChild>
+                  {/* ✅ CORRECCIÓN 2: Ruta correcta a la página de producto */}
                   <Link to="/producto" className="font-semibold text-lg px-4 py-2 text-white hover:text-slate-200 rounded-md">
                     Producto
                   </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
               
-              {/* 3. Convertimos "Aplicaciones" en un menú desplegable que también es un enlace */}
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="bg-transparent font-semibold text-lg px-4 py-2 text-white hover:text-slate-200 rounded-md">
+                  {/* ✅ CORRECCIÓN 3: Ruta correcta a la página principal de aplicaciones */}
                   <Link to="/aplicaciones">Aplicaciones</Link>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
@@ -128,3 +130,4 @@ function App() {
 }
 
 export default App;
+

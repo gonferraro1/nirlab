@@ -1,39 +1,41 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+// ✅ 1. Importamos los íconos que vamos a usar
+import { ShieldCheck, HeartPulse, Pill, Leaf, Wrench } from 'lucide-react';
 
-// ✅ Datos de las aplicaciones actualizados con los nuevos items
+// ✅ 2. Actualizamos el array para usar íconos en lugar de imágenes
 const applications = [
   {
-    title: "Detección para Fuerzas de Seguridad",
-    description: "Nuestro espectrómetro NIR portátil está diseñado para identificar y cuantificar narcóticos y explosivos en el sitio en segundos. Una solución precisa, simple y segura para los oficiales.",
-    imageUrl: "https://placehold.co/600x400/021928/E0F2FE?text=Seguridad",
+    icon: <ShieldCheck className="h-16 w-16 text-cyan-600" />,
+    title: "Fuerzas de Seguridad",
+    description: "Identifique y cuantifique narcóticos y explosivos en el sitio en segundos. Una solución precisa, simple y segura para los oficiales.",
     link: "/seguridad"
   },
   {
-    title: "Control de Sustancias para Reducción de Daños",
-    description: "Revolucionamos el control de drogas para organizaciones de reducción de daños. Analice de forma rápida y precisa más de 150 sustancias ilícitas y psicoactivas.",
-    imageUrl: "https://placehold.co/600x400/003333/C2F0F0?text=Análisis",
-    link: "#"
+    icon: <HeartPulse className="h-16 w-16 text-cyan-600" />,
+    title: "Reducción de Daños",
+    description: "Revolucione el control de drogas para organizaciones de reducción de daños. Analice de forma rápida y precisa más de 300 sustancias.",
+    link: "/reduccion-de-danos"
   },
   {
+    icon: <Pill className="h-16 w-16 text-cyan-600" />,
     title: "Medicamentos Falsificados",
-    description: "Detecte productos médicos de calidad inferior y falsificados en 5 segundos. Una herramienta esencial para compañías farmacéuticas, autoridades reguladoras y ONGs.",
-    imageUrl: "https://placehold.co/600x400/0A1B3D/99D9EA?text=Medicina",
-    link: "#"
+    description: "Detecte productos médicos de calidad inferior y falsificados en 5 segundos. Una herramienta esencial para la industria farmacéutica.",
+    link: "/medicina"
   },
   {
-    title: "Análisis de Cannabinoides",
-    description: "Nuestra solución de laboratorio NIR móvil permite a cultivadores y mayoristas cuantificar cannabinoides como THC, CBD y CBG en pocos segundos.",
-    imageUrl: "https://placehold.co/600x400/002B5B/8FE3F2?text=Cannabis",
-    link: "#"
+    icon: <Leaf className="h-16 w-16 text-cyan-600" />,
+    title: "Análisis de Cannabis",
+    description: "Permite a cultivadores y mayoristas cuantificar cannabinoides como THC, CBD y CBG en pocos segundos.",
+    link: "/cannabis"
   },
   {
+    icon: <Wrench className="h-16 w-16 text-cyan-600" />,
     title: "Soluciones a Medida",
-    description: "Además de nuestras soluciones existentes, nos especializamos en desarrollar análisis NIR personalizados para las necesidades específicas de una amplia gama de industrias.",
-    imageUrl: "https://placehold.co/600x400/1C3A5E/A0EAF2?text=A+Medida",
-    link: "/contacto" // Este botón llevará a la página de contacto
+    description: "Nos especializamos en desarrollar análisis NIR personalizados para las necesidades específicas de una amplia gama de industrias.",
+    link: "/contacto"
   }
 ];
 
@@ -52,12 +54,14 @@ function Aplicaciones() {
           </p>
         </div>
 
-        {/* Grilla de tarjetas de aplicaciones */}
+        {/* ✅ 3. Grilla de tarjetas con el nuevo diseño de íconos */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {applications.map((app, index) => (
-            <Card key={index} className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col">
-              <img src={app.imageUrl} alt={app.title} className="w-full h-56 object-cover" />
+            <Card key={index} className="shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col text-center">
               <CardHeader>
+                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-slate-100 mb-4">
+                  {app.icon}
+                </div>
                 <CardTitle className="text-2xl">{app.title}</CardTitle>
               </CardHeader>
               <CardContent className="flex-grow flex flex-col">
@@ -74,5 +78,5 @@ function Aplicaciones() {
   );
 }
 
+// Renombramos el export para que coincida con el nombre del archivo
 export default Aplicaciones;
-

@@ -3,12 +3,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import AppDownload from '@/components/AppDownload';
 
 // --- IMÁGENES DEL PRODUCTO ---
 import heroBackgroundImage from '../assets/producto-header.png';
 
 // --- IMÁGENES PARA LA SECCIÓN DE APP ---
-// Asegúrate de tener estas imágenes en tu carpeta de assets
 import appBackgroundImage from '../assets/Nirlab-DEMO.png';
 import appStoreBadge from '../assets/app-store-badge.svg';
 import playStoreBadge from '../assets/google-play-badge.svg';
@@ -32,19 +32,25 @@ const usageSteps = [
     }
 ];
 
+// ✅ --- ESPECIFICACIONES TÉCNICAS CORREGIDAS Y COMPLETAS ---
 const techSpecs = [
-    { category: "Espectrómetro", spec: "Tipo", value: "Espectrómetro NIR portátil" },
-    { category: "Espectrómetro", spec: "Rango Espectral", value: "900 - 1700 nm" },
-    { category: "Espectrómetro", spec: "Resolución", value: "< 10 nm" },
-    { category: "Rendimiento", spec: "Tiempo de Escaneo", value: "< 5 segundos" },
-    { category: "Rendimiento", spec: "Medición", value: "No destructiva, contacto directo" },
-    { category: "Físico", spec: "Dimensiones", value: "152 x 82 x 53 mm" },
-    { category: "Físico", spec: "Peso", value: "450 g (1 lb)" },
-    { category: "Físico", spec: "Temperatura de Operación", value: "-10°C a 50°C (14°F a 122°F)" },
-    { category: "Energía", spec: "Batería", value: "Li-ion recargable, >10 horas de uso contínuo" },
-    { category: "Energía", spec: "Carga", value: "USB-C" },
-    { category: "Conectividad", spec: "Inalámbrica", value: "Bluetooth 5.0" },
-    { category: "Conectividad", spec: "Interfaz", value: "App para iOS y Android, Plataforma Web" }
+  { category: "Rendimiento Espectral", spec: "Rango de Longitud de Onda", value: "950 – 1650 nm" },
+  { category: "Rendimiento Espectral", spec: "Detector", value: "Arreglo de fotodiodos InGaAs de 128 píxeles" },
+  { category: "Rendimiento Espectral", spec: "Fuente de Iluminación", value: "2 lámparas de tungsteno al vacío integradas" },
+  { category: "Rendimiento Espectral", spec: "Vida útil de la lámpara", value: "40,000 horas" },
+  { category: "Rendimiento Espectral", spec: "Relación Señal/Ruido (típica)", value: "25,000" },
+  { category: "Rendimiento Espectral", spec: "Tiempo de Medición (típico)", value: "0.25 – 0.5 segundos" },
+  { category: "Físico", spec: "Dimensiones (Largo x Diámetro)", value: "194 mm x 47 mm" },
+  { category: "Físico", spec: "Peso", value: "< 250 g (< 9 oz)" },
+  { category: "Físico", spec: "Resistencia a Polvo y Agua", value: "IP65 y IP67" },
+  { category: "Físico", spec: "Resistencia a Golpes y Vibración", value: "MIL-PRF-28800F Clase 2" },
+  { category: "Energía", spec: "Batería", value: "Li-ion recargable, no extraíble" },
+  { category: "Energía", spec: "Autonomía", value: "10 horas con lámparas encendidas continuamente" },
+  { category: "Energía", spec: "Tiempo de Carga", value: "3.5 horas a 1A" },
+  { category: "Conectividad", spec: "Inalámbrica", value: "Bluetooth 4.1 (BLE)" },
+  { category: "Conectividad", spec: "Cableada", value: "USB 2.0" },
+  { category: "Operación", spec: "Temperatura de Operación", value: "-20°C a 40°C (sin condensación)" },
+  { category: "Operación", spec: "Temperatura de Almacenamiento", value: "-20°C a 50°C (sin condensación)" },
 ];
 
 
@@ -68,7 +74,6 @@ function ProductoNirlight() {
             </section>
 
             {/* --- RESTO DEL CONTENIDO DE LA PÁGINA --- */}
-            {/* Esta sección se posiciona de forma relativa para que scrollee por encima del hero */}
             <div className="relative bg-white z-10">
                 {/* --- SECCIÓN 2: MODO DE USO --- */}
                 <section className="bg-slate-50 py-20">
@@ -130,30 +135,7 @@ function ProductoNirlight() {
                 </section>
 
                 {/* --- SECCIÓN 4: DESCARGA DE APP --- */}
-                <section
-                    className="relative bg-cover bg-center py-20 text-white"
-                    style={{ backgroundImage: `url(${appBackgroundImage})` }}
-                >
-                    {/* Capa oscura para legibilidad */}
-                    <div className="absolute inset-0 bg-black/60"></div>
-
-                    <div className="relative z-10 container mx-auto px-4 text-center">
-                        <h2 className="text-3xl md:text-4xl font-bold mb-4 drop-shadow-md">
-                            Análisis en Tiempo Real en tu Móvil
-                        </h2>
-                        <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8 drop-shadow-md">
-                            Conecta tu Nirlight y gestiona tus datos desde cualquier lugar con nuestra aplicación móvil. Disponible para iOS y Android.
-                        </p>
-                        <div className="flex justify-center items-center gap-4">
-                            <a href="https://apps.apple.com/es/app/nirlab/id1593193933" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
-                                <img src={appStoreBadge} alt="Descargar en la App Store" className="h-12 md:h-14" />
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=ch.apptitude.NIRLab&hl=es_AR&pli=1" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
-                                <img src={playStoreBadge} alt="Disponible en Google Play" className="h-12 md:h-14" />
-                            </a>
-                        </div>
-                    </div>
-                </section>
+                <AppDownload />
             </div>
         </div>
     );

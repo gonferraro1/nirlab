@@ -2,48 +2,31 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
 
-// 1. Importamos los íconos que vamos a usar
-import { Zap, BrainCircuit, ShieldCheck } from 'lucide-react';
+// ✅ 1. Importamos los nuevos íconos
+import { ClipboardCheck, Rocket, TrendingUp } from 'lucide-react';
+import AppDownload from '@/components/Appdownload';
+
+
 // --- IMÁGENES ---
-import productImage1 from '../assets/nirlab-nirlight-bg-1.png';
-import productImage2 from '../assets/producto-vista-1.png';
-import productImage3 from '../assets/producto-en-uso.png';
-// ✅ 2. Importamos una nueva imagen para la sección intermedia
-import productInActionImage from '../assets/producto-header.png'; // <-- CAMBIA ESTO por una buena foto de tu producto en acción
-
-const productImages = [productImage1, productImage2, productImage3];
+import heroBackgroundImage from '../assets/background-principal.png'; 
+import productInActionImage from '../assets/producto-header.png';
 
 function Home() {
-  const plugin = React.useRef(
-    Autoplay({ delay: 4000, stopOnInteraction: true })
-  );
-
   return (
     <div className="bg-white">
-      {/* --- SECCIÓN 1: HERO CON CARRUSEL DE FONDO --- */}
-      <section className="relative h-screen w-full overflow-hidden">
-        <Carousel
-          plugins={[plugin.current]}
-          className="w-full h-full"
-          onMouseEnter={plugin.current.stop}
-          onMouseLeave={plugin.current.reset}
-          opts={{ loop: true }}
-        >
-          <CarouselContent className="h-full">
-            {productImages.map((img, index) => (
-              <CarouselItem key={index} className="h-full">
-                <img src={img} alt={`Producto Nirlight vista ${index + 1}`} className="w-full h-full object-cover" />
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-20 text-white bg-black/30 hover:bg-black/50 border-none" />
-          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-20 text-white bg-black/30 hover:bg-black/50 border-none" />
-        </Carousel>
-        <div className="absolute inset-0 bg-black/60"></div>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white z-10 p-4">
+      {/* --- SECCIÓN 1: HERO CON IMAGEN DE FONDO --- */}
+      <section className="relative h-screen w-full flex items-center justify-center text-center text-white">
+        {/* ... código de la sección hero sin cambios ... */}
+        <div className="absolute top-0 left-0 w-full h-full">
+          <img 
+            src={heroBackgroundImage} 
+            alt="Análisis de laboratorio en el campo" 
+            className="w-full h-full object-cover" 
+          />
+          <div className="absolute top-0 left-0 w-full h-full bg-black/60"></div>
+        </div>
+        <div className="relative z-10 p-4">
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight drop-shadow-md">
             NIRLAB ARGENTINA
           </h1>
@@ -54,48 +37,49 @@ function Home() {
         </div>
       </section>
 
-      {/* --- SECCIÓN 2: CARACTERÍSTICAS PRINCIPALES (INTERACTIVA) --- */}
+      {/* --- SECCIÓN 2: CARACTERÍSTICAS PRINCIPALES (CON NUEVO CONTENIDO) --- */}
       <section className="bg-white py-20">
         <div className="container mx-auto px-4 text-center">
-            {/* Contenido existente... */}
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
-            Soluciones de Espectroscopía NIR Portátil
+            Digitalizando el Mundo Físico
           </h2>
           <p className="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">
-            NIRLAB detecta y cuantifica la composición de materiales de forma no destructiva,
-            instantánea y precisa utilizando espectroscopía NIR y algoritmos avanzados.
+            Revolucionamos el análisis de materiales, permitiendo descubrir la composición de cualquier sustancia de forma instantánea.
           </p>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* ✅ Tarjeta Interactiva 1 (Actualizada) */}
             <div className="p-8 border rounded-lg shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
-              <Zap className="h-12 w-12 mx-auto text-cyan-600" />
-              <h3 className="mt-6 text-xl font-bold">Análisis Instantáneo</h3>
+              <ClipboardCheck className="h-12 w-12 mx-auto text-cyan-600" />
+              <h3 className="mt-6 text-xl font-bold">Datos Confiables</h3>
               <p className="mt-2 text-slate-600">
-                Obtén resultados precisos de forma no destructiva en menos de 5 segundos.
+                Tome decisiones informadas con análisis precisos. Ponemos la precisión de un laboratorio en sus manos.
               </p>
             </div>
+            {/* ✅ Tarjeta Interactiva 2 (Actualizada) */}
             <div className="p-8 border rounded-lg shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
-              <BrainCircuit className="h-12 w-12 mx-auto text-cyan-600" />
-              <h3 className="mt-6 text-xl font-bold">Machine Learning Avanzado</h3>
+              <Rocket className="h-12 w-12 mx-auto text-cyan-600" />
+              <h3 className="mt-6 text-xl font-bold">Automatización de Procesos</h3>
               <p className="mt-2 text-slate-600">
-                Nuestros algoritmos de IA interpretan los datos para darte la máxima precisión.
+                Revolucione sus análisis de laboratorio tradicionales adoptando nuestra innovadora solución de espectroscopía NIR.
               </p>
             </div>
+            {/* ✅ Tarjeta Interactiva 3 (Actualizada) */}
             <div className="p-8 border rounded-lg shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300">
-              <ShieldCheck className="h-12 w-12 mx-auto text-cyan-600" />
-              <h3 className="mt-6 text-xl font-bold">Ecosistema Digital Seguro</h3>
+              <TrendingUp className="h-12 w-12 mx-auto text-cyan-600" />
+              <h3 className="mt-6 text-xl font-bold">Escale su Negocio</h3>
               <p className="mt-2 text-slate-600">
-                Llevamos la calidad, transparencia y seguridad a un nuevo nivel para tus aplicaciones.
+                Reduzca tiempos y costos. Con datos analíticos al instante, podrá desarrollar nuevos servicios y optimizar sus procesos.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* --- ✅ SECCIÓN 3: NUEVA SECCIÓN DE LLAMADA A LA ACCIÓN --- */}
+      {/* --- SECCIÓN 3: LLAMADA A LA ACCIÓN --- */}
       <section className="bg-slate-50 py-20">
         <div className="container mx-auto px-4">
+            {/* ... código de la sección sin cambios ... */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            {/* Columna de la imagen */}
             <div className="rounded-lg overflow-hidden shadow-2xl">
               <img 
                 src={productInActionImage} 
@@ -103,7 +87,6 @@ function Home() {
                 className="w-full h-full object-cover" 
               />
             </div>
-            {/* Columna del texto y botón */}
             <div className="text-center md:text-left">
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
                 Vea el Poder de NIRLAB en Acción
@@ -122,11 +105,11 @@ function Home() {
       {/* --- SECCIÓN 4: RESÚMENES DE OTRAS PÁGINAS --- */}
       <section className="bg-white py-20">
         <div className="container mx-auto px-4">
+            {/* ... código de la sección sin cambios ... */}
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 text-center mb-12">
             Mayor Información sobre NIRLAB en:
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Contenido existente... */}
             <Card className="flex flex-col text-center shadow-lg hover:shadow-xl transition-shadow bg-white">
               <CardHeader>
                 <CardTitle className="text-2xl">Producto NIRLIGHT</CardTitle>
@@ -172,6 +155,7 @@ function Home() {
           </div>
         </div>
       </section>
+      <AppDownload />
     </div>
   );
 }

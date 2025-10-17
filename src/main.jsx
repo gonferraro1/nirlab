@@ -51,10 +51,6 @@ const router = createBrowserRouter([
         element: <Reduccion />,
       },
       {
-        path: "reduccion-de-danos", 
-        element: <Reduccion />,
-      },
-      {
         path: "soluciones", 
         element: <Soluciones />,
       },
